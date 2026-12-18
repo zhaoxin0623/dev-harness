@@ -2,13 +2,13 @@
   "name": "dev-harness-marketplace",
   "description": "Verification-first development harness plugin for autonomous coding sessions",
   "owner": {
-    "name": "AgentEval Contributors"
+    "name": "zhaoxin0623"
   },
   "plugins": [
     {
       "name": "dev-harness",
-      "description": "Verification-first engineering harness for long-running AI coding sessions: one-time repo setup (harness-setup) and two-checkpoint autonomous task execution (harness-task).",
-      "version": "1.2.4",
+      "description": "Verification-first engineering harness for AI coding sessions: one-time repository setup (harness-setup) and lightweight two-checkpoint autonomous delivery (harness-task).",
+      "version": "1.2.5",
       "source": "./"
     }
   ]

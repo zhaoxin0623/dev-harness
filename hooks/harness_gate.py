@@ -105,19 +105,19 @@ def _bash_mutates_repo(command: str) -> bool:
 def _block_turn1(state: dict) -> int:
     if not state.get("skill_loaded"):
         print(
-            "dev-harness Checkpoint 1 gate: before editing repository files, invoke the "
-            "`dev-harness:harness-task` skill first (or `dev-harness:harness-setup` for repo harness setup), "
-            "inspect the codebase and callers, present a concise Risk & Acceptance Proposal to the user, "
-            "and wait for their confirmation before modifying code.",
+            "dev-harness pre-edit gate: before editing repository files, invoke "
+            "`dev-harness:harness-task` (or `dev-harness:harness-setup` for repo setup), "
+            "inspect the codebase and sibling entrypoints, state the root cause and planned fix "
+            "on separate lines with concise acceptance criteria (including how each will be verified), "
+            "and wait for user confirmation before editing code.",
             file=sys.stderr,
         )
         return 2
     print(
-        "dev-harness Checkpoint 1 gate: repository edits are paused until the user confirms your "
-        "Risk & Acceptance Proposal. Finish read-only inspection, present your concrete 'looks fine, still wrong' "
-        "risks, any factual unknowns (such as upstream error patterns or shared-layer vs caller scope), and "
-        "proposed acceptance checks in a plain message, and end your turn so the user can reply with free-text "
-        "details and confirmation.",
+        "dev-harness pre-edit gate: repository edits are paused until the user confirms your "
+        "brief. Finish read-only inspection (including sibling entrypoints), present the root cause "
+        "and planned fix on separate lines plus concise acceptance criteria (stating how each item "
+        "will be verified) in plain text matching the user's language, and wait for their reply.",
         file=sys.stderr,
     )
     return 2

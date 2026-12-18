@@ -1,17 +1,16 @@
 {
   "name": "dev-harness",
-  "version": "1.2.4",
-  "description": "Verification-first engineering harness for long-running AI coding sessions: one-time repo setup (harness-setup) and two-checkpoint autonomous task execution (harness-task).",
+  "displayName": "Dev Harness",
+  "version": "1.2.5",
+  "description": "Verification-first engineering harness for AI coding sessions: one-time repository setup (harness-setup) and lightweight two-checkpoint autonomous delivery (harness-task).",
   "author": {
-    "name": "AgentEval Contributors"
+    "name": "zhaoxin0623",
+    "url": "https://github.com/zhaoxin0623"
   },
-  "license": "Apache-2.0",
-  "keywords": [
-    "harness",
-    "verification",
-    "claude-code",
-    "acceptance-testing",
-    "code-review",
-    "skills"
+  "repository": "https://github.com/zhaoxin0623/dev-harness",
+  "suggestedPrompts": [
+    "帮我给当前仓库做一次 dev-harness 环境体检（harness-setup）",
+    "排查并修复这个 bug，先确认原因、方案和验收标准再动手",
+    "用 dev-harness 流程实现这个功能并附上完整验证结果"
   ]
 }

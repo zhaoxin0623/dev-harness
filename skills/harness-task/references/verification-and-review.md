@@ -30,7 +30,7 @@ Have a second fresh check (or strict code-reading verification) validate each St
 - **Confirmed**: The issue is demonstrably present in the code and affects behavior, safety, or maintainability.
 - **Dismissed**: The claim misread control flow, misunderstood an existing helper, or duplicates a verified invariant.
 
-Fix all confirmed bugs in **one round**, re-run the locked acceptance tests and fast checks after the final edit, and summarize both fixed and dismissed items in the handoff report.
+Fix all confirmed bugs in **one round**, re-run the targeted acceptance and affected regression tests after the final edit, and keep the user handoff focused on concrete verified outcomes rather than raw review transcripts.
 
 ## 3. Turning Recurring Bugs into Permanent Checks
 

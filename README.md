@@ -1,18 +1,51 @@
 # dev-harness
 
-A lightweight Claude Code plugin that moves quality and safety from step-by-step babysitting into a verifiable engineering harness, grounded in the four pillars of modern autonomous development: **Steering, Approving, Checking, and Orchestrating**.
+A lightweight, verification-first engineering harness plugin for **Claude Code** and **Antigravity (AGY)**.
 
-## Included Skills
+Grounded in modern autonomous coding best practices (*Steering, Approving, Checking, and Orchestrating*), `dev-harness` keeps AI coding sessions aligned before editing, prevents "fake green" deliveries through real execution checks, and keeps human communication concise and readable.
+
+## What's Inside
 
 - **`harness-setup`** — One-time repository bootstrap and 10-point audit. Safely inspects existing settings without reading secret files, trims bloated instructions, sets up deterministic fast checks (`scripts/check.sh`), a remote-gated `Stop` hook, a repo-specific `.claude/skills/verify/SKILL.md`, a concise `REVIEW.md`, code-owner protection, and repo-level `permissions.deny` rules, then proves the `exit 0` / `exit 2` loop works in a fresh temporary clone.
-- **`harness-task`** — Everyday autonomous development loop with **two fixed human checkpoints plus one fail-fast escalation exit**:
-  1. **Checkpoint 1 (Before editing production code)**: Inspect code and callers, surface concrete "looks fine, still wrong" failure modes, propose outside-in acceptance checks (and baseline differential snapshots when modifying legacy behavior), and pause for the user to confirm.
-  2. **Autonomous Loop**: Write failing acceptance tests first, lock them against weakening, implement the real fix, run deterministic checks and real end-to-end verification (including a negative/rejection path), and run one round of fresh independent two-stage diff review. Escalate immediately if blocked, after 3 failed attempts, if an acceptance check itself is contradictory, or before irreversible external actions.
-  3. **Checkpoint 2 (Handoff)**: Present concise verification evidence, review findings, residual risk, and revert steps — leaving push/merge to the user.
+- **`harness-task`** — Everyday autonomous development loop with **two lightweight human touchpoints plus one fail-fast escalation exit**:
+  1. **Pre-edit alignment**: Inspect the full blast radius (including callers and sibling entrypoints), explain the root cause and planned fix on separate lines in clear engineering language, list concise acceptance criteria (including *how* each item will be verified), and pause for confirmation.
+  2. **Autonomous implementation & honest verification**: Write failing acceptance checks first, implement the root-cause fix across all affected entrypoints, run targeted verification + real end-to-end checks (never masking failures with `|| true`; capture live screenshots for UI changes when browser tools are available), and run one bounded independent diff review. Escalate fast if blocked after 2–3 focused attempts.
+  3. **Evidence-backed delivery**: Deliver a short summary of what changed, concrete verification results (explaining how each check was verified, with screenshots for UI changes when captured), and next steps — reserving risk/revert notes for PRs, releases, or high-risk changes.
+- **Deterministic pre-edit hooks** — Lightweight turn-1 edit gates for both runtimes (`hooks/hooks.json` + `hooks/harness_gate.py` for Claude Code; root `hooks.json` + `hooks/agy_harness_gate.py` for Antigravity) that pause premature repo edits before user confirmation without blocking read-only inspection, temp files, or explicit bypass phrases (`skip checkpoint`, `不用问直接改`).
+
+## Installation
+
+### Claude Code
+
+Add as a marketplace or load directly with `--plugin-dir`:
+
+```bash
+# Option 1: Install from GitHub marketplace
+claude plugin marketplace add zhaoxin0623/dev-harness
+claude plugin install dev-harness@dev-harness-marketplace
+
+# Option 2: Load a local clone directly
+git clone https://github.com/zhaoxin0623/dev-harness.git
+claude --plugin-dir ./dev-harness
+```
+
+### Antigravity (AGY)
+
+Clone directly into `~/.gemini/config/plugins/dev-harness`:
+
+```bash
+git clone https://github.com/zhaoxin0623/dev-harness.git ~/.gemini/config/plugins/dev-harness
+```
+
+Antigravity automatically discovers `plugin.json`, `skills/`, `rules/AGENTS.md`, and `hooks.json` on the next turn (and lets you toggle the plugin live under **Customizations / Plugins**).
 
 ## Design Principles
 
-- **Explain why, never shout**: Avoid all-caps commands that over-trigger modern models; enforce unbreakable boundaries with deny rules, hooks, and CI.
-- **Deterministic Checkpoint 1 gate (`hooks/harness_gate.py`)**: A lightweight plugin hook (`UserPromptSubmit` + `PostToolUse` + `PreToolUse` on `Edit|Write`) pauses premature turn-1 repository edits until `dev-harness` is loaded and the user confirms Checkpoint 1 (or explicitly opts out), without blocking read-only exploration, temp files, or autonomous Phase 2 implementation.
+- **Explain why, never shout**: Avoid brittle all-caps prompts; enforce hard boundaries with hooks, deny rules, and deterministic checks.
+- **Inner rigor, outer clarity**: Keep TDD, sibling-entrypoint audits, and diff review disciplined behind the scenes while speaking plainly and concisely to the user.
+- **Targeted verification, zero fake green**: Run affected tests + real end-to-end verification after the final edit; never silence failures or weaken tests.
 - **No hook bypass of local sandboxes**: `on-stop.sh` is gated on `CLAUDE_CODE_REMOTE=true` so tests never execute outside the local OS sandbox.
-- **Small and inspectable**: Every check runs deterministically from a fresh clone, and every skill stays lean with bundled scripts for repeatable verification.
+
+## License
+
+Apache-2.0

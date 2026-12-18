@@ -1,0 +1,24 @@
+{
+  "dev-harness/checkpoint-gate": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/agy_harness_gate.py PreInvocation",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(edit_file|write_file|run_command)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy_harness_gate.py PreToolUse",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -10,7 +10,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: AgentEval Contributors
-  version: "1.2.4"
+  version: "1.2.5"
   category: dev-harness
   tags: "harness, setup, verification, safety, ci"
 ---
