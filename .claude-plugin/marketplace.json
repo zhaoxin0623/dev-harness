@@ -8,7 +8,7 @@
     {
       "name": "dev-harness",
       "description": "Verification-first engineering harness for long-running AI coding sessions: one-time repo setup (harness-setup) and two-checkpoint autonomous task execution (harness-task).",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "source": "./"
     }
   ]

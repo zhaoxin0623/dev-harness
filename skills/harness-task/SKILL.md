@@ -13,7 +13,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: AgentEval Contributors
-  version: "1.2.3"
+  version: "1.2.4"
   category: dev-harness
   tags: "harness, verification, acceptance-tests, code-review, workflow"
 ---
@@ -30,7 +30,7 @@ Before modifying any production code, investigate first and align with the user:
 
 1. **Inspect the real surface**: Read the target files, their callers, shared clients/helpers, sibling entrypoints (for example, parallel routes, CLI vs API handlers, or shared contract/client layers), existing tests, and relevant git history. When a bug originates in a shared client or core helper used by multiple modules, check whether fixing it at the shared layer fixes all callers consistently rather than patching only one caller.
 2. **Surface concrete "looks fine, still wrong" risks and factual unknowns**: Identify 3–5 specific failure modes where a naive fix could look green yet break real behavior — such as mutating state on disk before returning an error, fixing only one caller of a shared client, breaking backward compatibility for existing callers, drifting field names across related endpoints, or mishandling empty/malformed/oversized inputs. Explicitly list any **external or domain facts that cannot be deduced from the code** (such as exact upstream/third-party error messages, boundary policies, or which sibling endpoints are in vs out of scope).
-3. **Propose compact, scannable acceptance checks (15-second read)**: Keep the Checkpoint 1 message **short, plain, and scannable** (aim for under 12 lines total, one crisp sentence per bullet, no long paragraphs or code dumps). Use this compact structure:
+3. **Propose compact, scannable acceptance checks (15-second read)**: Keep the Checkpoint 1 message **short, plain, and scannable** (aim for under 12 lines total, one crisp sentence per bullet, no long paragraphs or code dumps). Write every heading and bullet in the **same language as the user** — never mix English section headings into a non-English reply (for example, in Chinese use `**准备怎么改**` / `**需要你确认**` / `**怎么验收**`; in English use the template below):
 
    ```markdown
    **Scope** (1–2 lines: what will change and where)
@@ -78,7 +78,7 @@ The agent that wrote a change shares the blind spots that created its bugs. Befo
 
 ## Phase 4 — Checkpoint 2: Evidence-Backed Handoff
 
-Keep the handoff concise and scannable (aim for under 12 lines total, factual bullets, no raw diff dumps) so the user can decide in under a minute:
+Keep the handoff concise and scannable (aim for under 12 lines total, factual bullets, no raw diff dumps) so the user can decide in under a minute. Match the user's language for every heading and bullet — do not mix English labels into a non-English reply (for example, in Chinese use `**改了什么**` / `**验证结果**` / `**自查结论**` / `**风险与回滚**`):
 
 ```markdown
 **Changed**: 1–2 lines on root cause, modified files, and key decisions.
