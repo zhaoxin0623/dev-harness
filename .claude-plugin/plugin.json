@@ -1,6 +1,6 @@
 {
   "name": "dev-harness",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Verification-first engineering harness for long-running AI coding sessions: one-time repo setup (harness-setup) and two-checkpoint autonomous task execution (harness-task).",
   "author": {
     "name": "AgentEval Contributors"

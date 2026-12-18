@@ -13,7 +13,7 @@ description: >-
 license: Apache-2.0
 metadata:
   author: AgentEval Contributors
-  version: "1.2.2"
+  version: "1.2.3"
   category: dev-harness
   tags: "harness, verification, acceptance-tests, code-review, workflow"
 ---
@@ -30,14 +30,24 @@ Before modifying any production code, investigate first and align with the user:
 
 1. **Inspect the real surface**: Read the target files, their callers, shared clients/helpers, sibling entrypoints (for example, parallel routes, CLI vs API handlers, or shared contract/client layers), existing tests, and relevant git history. When a bug originates in a shared client or core helper used by multiple modules, check whether fixing it at the shared layer fixes all callers consistently rather than patching only one caller.
 2. **Surface concrete "looks fine, still wrong" risks and factual unknowns**: Identify 3–5 specific failure modes where a naive fix could look green yet break real behavior — such as mutating state on disk before returning an error, fixing only one caller of a shared client, breaking backward compatibility for existing callers, drifting field names across related endpoints, or mishandling empty/malformed/oversized inputs. Explicitly list any **external or domain facts that cannot be deduced from the code** (such as exact upstream/third-party error messages, boundary policies, or which sibling endpoints are in vs out of scope).
-3. **Propose compact, outside-in acceptance checks**: Turn blank-page spec writing into a quick review for the user by presenting:
-   - What is in scope, what is out of scope, and the specific factual unknowns you need the user to confirm (e.g., exact upstream error patterns, shared-layer vs single-caller placement, security/rejection boundaries).
-   - A small set of concrete acceptance checks covering:
-     - the primary real-world flow (end-to-end or integration level, not mocked internals),
-     - at least one negative/rejection path (exact error handling and no partial dirty side effects), and
-     - regression invariants that must stay unchanged (for refactors or migrations, propose capturing a baseline differential snapshot from current code before editing; see `references/verification-and-review.md`).
-   - Which test paths and repo check gates will be treated as locked once confirmed.
-4. **Stop and wait for a free-text confirmation**: Present the Risk & Acceptance Proposal plus any open factual questions in a **plain message and end your turn cleanly** without editing any repository files yet. Prefer ending your turn over a closed multiple-choice `AskUserQuestion` widget whenever external facts, exact error strings, or nuanced boundaries may need free-text clarification from the user — closed radio buttons prevent the user from supplying details you did not anticipate. A prompt like "investigate and fix this bug" describes the symptom, not the full acceptance criteria. Never assume a direct fix request implies skipping Checkpoint 1; the only exception is when the user explicitly writes that acceptance criteria are already fixed and instructs you not to ask before editing.
+3. **Propose compact, scannable acceptance checks (15-second read)**: Keep the Checkpoint 1 message **short, plain, and scannable** (aim for under 12 lines total, one crisp sentence per bullet, no long paragraphs or code dumps). Use this compact structure:
+
+   ```markdown
+   **Scope** (1–2 lines: what will change and where)
+   - ...
+
+   **Need your call / key risks** (at most 3–4 short bullets; put unknowns first)
+   - Question: ...
+   - Risk: ...
+
+   **Acceptance checks** (3–4 one-line bullets: pass path, reject/error path, regression)
+   - ...
+
+   Confirm or tweak anything above before I start editing.
+   ```
+
+   For refactors or migrations preserving legacy behavior, include one bullet for capturing a baseline differential snapshot before editing (see `references/verification-and-review.md`).
+4. **Stop and wait for a free-text confirmation**: End your turn cleanly with that short plain message without editing any repository files yet. Prefer a short plain-text reply over a closed multiple-choice `AskUserQuestion` widget whenever external facts, exact error strings, or nuanced boundaries may need free-text clarification — closed radio buttons prevent the user from supplying details you did not anticipate. A prompt like "investigate and fix this bug" describes the symptom, not the full acceptance criteria. Never assume a direct fix request implies skipping Checkpoint 1; the only exception is when the user explicitly writes that acceptance criteria are already fixed and instructs you not to ask before editing.
 
 Note that the plugin's `PreToolUse` Checkpoint 1 gate deterministically pauses repository `Edit`/`Write` calls on turn 1 until the user replies, then opens fully for autonomous implementation in Phase 2.
 
@@ -68,11 +78,13 @@ The agent that wrote a change shares the blind spots that created its bugs. Befo
 
 ## Phase 4 — Checkpoint 2: Evidence-Backed Handoff
 
-Present a short, factual handoff so the user can decide in minutes without reading every line of code:
+Keep the handoff concise and scannable (aim for under 12 lines total, factual bullets, no raw diff dumps) so the user can decide in under a minute:
 
-1. **Changes & key decisions**: What changed and any non-obvious design tradeoffs.
-2. **Verification evidence**: Exact commands executed after the final edit, observed exit codes and pass counts (including both happy path and negative/rejection path), and confirmation that locked acceptance tests were not modified or weakened.
-3. **Independent review outcome**: Verified issues caught and fixed, plus any dismissed or deferred findings with reasons.
-4. **Residual risk & revert plan**: Remaining edge risks or unverified environments (e.g., staging/CI-only checks) and how to revert cleanly.
+```markdown
+**Changed**: 1–2 lines on root cause, modified files, and key decisions.
+**Verified**: exact command(s) run after the final edit + observed pass/fail counts (happy path & reject/error path); locked checks untouched.
+**Review**: confirmed issues fixed; dismissed/deferred items with one-line reasons (or none).
+**Risk & Revert**: residual risk + exact revert command.
+```
 
 Leave `git push`, PR/CR merging, publishing, and live/staging regression runs to the user unless explicitly authorized.
