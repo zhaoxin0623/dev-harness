@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Lightweight SessionStart router for the dev-harness plugin.
+# Explains plainly when to load harness-task vs harness-setup without verbose or all-caps directives.
+set -euo pipefail
+
+cat <<'JSON'
+{
+  "hookSpecificOutput": {
+    "hookEventName": "SessionStart",
+    "additionalContext": "The dev-harness plugin is installed for this session.\n- Before editing production code on any non-trivial bug fix, feature, refactor, or API/contract change, invoke the `dev-harness:harness-task` skill first so you inspect the codebase, align concrete risks and acceptance criteria with the user before changing code, verify real execution after your final edit, and run a fresh independent diff review.\n- When auditing or setting up repository checks, deny rules, Stop hooks, CLAUDE.md, or REVIEW.md, invoke `dev-harness:harness-setup`.\n- Skip both for trivial read-only questions."
+  }
+}
+JSON

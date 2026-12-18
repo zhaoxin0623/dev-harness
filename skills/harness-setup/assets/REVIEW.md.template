@@ -1,0 +1,9 @@
+# Review instructions
+
+Failure in this repo means [describe the worst concrete bug here, e.g. cross-endpoint contract drift, secret leakage, or silent sandbox downgrade]. Always mark that Important.
+
+- Every claim about behavior must cite a file path and line number as evidence.
+- If a bug is part of a repeated pattern, list every affected call site so all of them get fixed together.
+- When [high-risk module] changes, specifically verify [invariant that broke last time].
+- Skip lockfiles, generated build artifacts, and formatting/lint/unit checks already enforced by `scripts/check.sh` and CI.
+- Style, naming, and minor phrasing suggestions are Nits. Report at most five Nits per review.

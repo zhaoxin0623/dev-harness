@@ -1,0 +1,17 @@
+{
+  "name": "dev-harness",
+  "version": "1.2.2",
+  "description": "Verification-first engineering harness for long-running AI coding sessions: one-time repo setup (harness-setup) and two-checkpoint autonomous task execution (harness-task).",
+  "author": {
+    "name": "AgentEval Contributors"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "harness",
+    "verification",
+    "claude-code",
+    "acceptance-testing",
+    "code-review",
+    "skills"
+  ]
+}
